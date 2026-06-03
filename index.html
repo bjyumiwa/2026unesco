@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNESCO AI教師コンピテンシー・セルフチェック</title>
+  <style>
+    :root {
+      --bg: #f5fbff;
+      --card: #ffffff;
+      --ink: #213044;
+      --muted: #5b6b80;
+      --line: #d7e8f7;
+      --primary: #2f80ed;
+      --primary-dark: #1557a6;
+      --accent: #00a7c4;
+      --accent-soft: #eaf5ff;
+      --good: #2f8a69;
+      --warn: #b46a1f;
+      --shadow: 0 14px 35px rgba(22, 75, 130, 0.13);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", Meiryo, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(47,128,237,.20), transparent 32rem),
+        radial-gradient(circle at top right, rgba(0,167,196,.18), transparent 28rem),
+        var(--bg);
+      line-height: 1.75;
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 18px 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(235,247,255,.94));
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 8px);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 230px;
+      height: 230px;
+      background: rgba(47,128,237,.14);
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      color: #1557a6;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.5vw, 3.2rem);
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+
+    .lead {
+      max-width: 860px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .notice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .notice div {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: .95rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px 48px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+
+    .section-title span {
+      display: inline-grid;
+      place-items: center;
+      min-width: 34px;
+      height: 34px;
+      background: #e2f1ff;
+      color: var(--primary-dark);
+      border-radius: 50%;
+      font-weight: 800;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 14px 0 22px;
+    }
+
+    .scale div {
+      background: #f7fbff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    details.domain {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      margin: 14px 0;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+
+    details.domain[open] {
+      box-shadow: 0 8px 24px rgba(22, 75, 130, .08);
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 17px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .domain-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .domain-en {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .score-pill {
+      min-width: 82px;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1557a6;
+      font-weight: 800;
+      font-size: .92rem;
+      white-space: nowrap;
+    }
+
+    .question {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .level {
+      font-size: .76rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #eef6ff;
+      color: #355a84;
+      letter-spacing: .02em;
+    }
+
+    .q-number {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .q-text {
+      margin: 0 0 13px;
+      font-weight: 650;
+    }
+
+    .radios {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .radios label {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      padding: 9px 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: .15s ease;
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .radios input { accent-color: var(--primary); }
+
+    .radios label:has(input:checked) {
+      border-color: var(--primary);
+      background: #eaf5ff;
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .side {
+      position: sticky;
+      top: 18px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      place-items: center;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 1;
+    }
+
+    .result-box {
+      background: #f4faff;
+      border: 1px dashed #a8d0f2;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .result-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .result-box p { margin: 0; color: var(--muted); }
+
+    .score-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      font-size: .92rem;
+    }
+
+    .bar-label { font-weight: 700; }
+
+    .bar {
+      height: 12px;
+      background: #e3eef8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .15s ease;
+      font-size: .95rem;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: var(--accent-soft);
+      color: #1557a6;
+    }
+
+    button.ghost {
+      background: #f1f7fc;
+      color: var(--muted);
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(.99); }
+
+    .small-note {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .foot-card {
+      margin-top: 22px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .matrix div {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      background: #fbfdff;
+      font-size: .9rem;
+    }
+
+    .matrix strong { display: block; color: var(--primary-dark); margin-bottom: 4px; }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .notice { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      header { padding-top: 18px; }
+      .hero, .card { padding: 18px; }
+      .scale { grid-template-columns: 1fr; }
+      summary { align-items: flex-start; flex-direction: column; }
+      .score-pill { align-self: flex-start; }
+      .radios { grid-template-columns: repeat(5, minmax(44px, 1fr)); }
+      .bar-row { grid-template-columns: 1fr; gap: 5px; }
+      .actions { grid-template-columns: 1fr; }
+      .matrix { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, main { max-width: none; padding: 0; }
+      .hero, .card { box-shadow: none; border-color: #ccc; }
+      details.domain:not([open]) { display: none; }
+      button, .actions { display: none !important; }
+      .side { position: static; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <section class="hero">
+      <div class="badge">UNESCO AI Competency Framework for Teachers 参考版</div>
+      <h1>AI時代の教師コンピテンシー・セルフチェック</h1>
+      <p class="lead">
+        これは、教師の力を採点するためのものではありません。UNESCOのAI教師コンピテンシー枠組みを参考に、
+        AI時代の授業づくりについて「今の傾向」を見える化し、次の一歩を考えるための自己省察アプリです。
+      </p>
+      <div class="notice">
+        <div><strong>個人情報は入力しません。</strong><br>名前や学校名は扱わない設計です。回答データはこの端末内で計算され、送信されません。</div>
+        <div><strong>結果は“地図”として見ます。</strong><br>五角形が大きいほどよい、という意味ではありません。授業の個性や、これから広げられる可能性を見るためのものです。</div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="card" aria-labelledby="questions-title">
+        <h2 class="section-title" id="questions-title"><span>1</span>15問に答える</h2>
+        <p>
+          各項目について、今の自分の授業や校内での関わりにどの程度当てはまるかを選んでください。
+          迷う項目は「3」を選んでも大丈夫です。
+        </p>
+        <div class="scale" aria-label="回答尺度">
+          <div>1<br>あまり当てはまらない</div>
+          <div>2<br>少し当てはまる</div>
+          <div>3<br>どちらともいえない</div>
+          <div>4<br>当てはまる</div>
+          <div>5<br>とても当てはまる</div>
+        </div>
+        <form id="surveyForm"></form>
+      </section>
+
+      <aside class="card side" aria-labelledby="result-title">
+        <h2 class="section-title" id="result-title"><span>2</span>結果を見る</h2>
+        <p>回答すると、5つの領域の平均値がレーダーチャートに表示されます。</p>
+        <div class="chart-wrap">
+          <canvas id="radarCanvas" width="700" height="700" aria-label="5領域のレーダーチャート" role="img"></canvas>
+        </div>
+        <div class="result-box" id="messageBox">
+          <h3>まだ結果はありません</h3>
+          <p>15問に答えると、ここに「今の回答から見える傾向」と「次の一歩」が表示されます。</p>
+        </div>
+        <div class="score-list" id="scoreList"></div>
+        <div class="actions">
+          <button class="primary" type="button" id="copyBtn">結果をコピー</button>
+          <button class="secondary" type="button" id="csvBtn">CSVを保存</button>
+          <button class="secondary" type="button" id="printBtn">印刷・PDF保存</button>
+          <button class="ghost" type="button" id="resetBtn">リセット</button>
+        </div>
+        <p class="small-note">
+          研究や研修で回答を集める場合は、別途、同意説明と匿名化の手続きが必要です。この試作版は端末内で動く簡易版です。
+        </p>
+      </aside>
+    </div>
+
+    <section class="card foot-card">
+      <h2 class="section-title"><span>3</span>アート5.0への接続</h2>
+      <p>
+        UNESCOの5領域を、授業づくりの言葉に置き換えると、AIを「使う・使わない」の判断だけでなく、
+        生徒の主体性、倫理、道具理解、問いと対話、教師の学びをまとめて見直す地図になります。
+      </p>
+      <div class="matrix" id="artMatrix"></div>
+      <p class="small-note">
+        参考：UNESCO. (2024). <em>AI competency framework for teachers</em>. このアプリは公式UNESCOツールではなく、教育実践での自己省察用に再構成した試作です。
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const domains = [
+      {
+        id: "human",
+        label: "人間中心の考え方",
+        en: "Human-centred mindset",
+        art: "生徒の主体性・表現意図を守る力",
+        message: "AIに判断を任せきりにせず、児童生徒の主体性や教師の専門的判断を大切にしようとする傾向が見えています。",
+        next: "次は、授業の中で「どこをAIに任せ、どこを人間が判断するのか」を生徒と一緒に言葉にしてみるとよいかもしれません。"
+      },
+      {
+        id: "ethics",
+        label: "AI倫理",
+        en: "Ethics of AI",
+        art: "安全で責任あるAI活用を考える力",
+        message: "個人情報、著作権、偏り、不適切な出力などを意識しながら、AI活用を慎重に設計しようとする傾向が見えています。",
+        next: "次は、教員だけでルールを決めるのではなく、生徒と一緒にAI活用の約束を作り、使いながら見直していく方法も考えられます。"
+      },
+      {
+        id: "foundations",
+        label: "AIの基礎と応用",
+        en: "AI foundations and applications",
+        art: "AIの特徴を理解し、道具として選ぶ力",
+        message: "AIができること、苦手なこと、間違えることを理解し、目的に合わせて使い方を調整しようとする傾向が見えています。",
+        next: "次は、同じ課題をAIあり・AIなしで比べ、どの場面でAIが学びを広げるのかを観察してみると面白いかもしれません。"
+      },
+      {
+        id: "pedagogy",
+        label: "AI教育法",
+        en: "AI pedagogy",
+        art: "AIを問い・対話・表現・振り返りにつなげる力",
+        message: "AIを便利な補助ツールだけでなく、問い、対話、表現、振り返りと結びつけて授業を設計しようとする傾向が見えています。",
+        next: "次は、AIの出力を“正解”として扱うのではなく、比較・選択・修正・再構成の材料として使う活動を増やせそうです。"
+      },
+      {
+        id: "professional",
+        label: "専門職としての学び",
+        en: "AI for professional learning",
+        art: "教師として学び続け、共有する力",
+        message: "授業改善、教材研究、同僚との共有などにAIを活用し、教師として学び続けようとする傾向が見えています。",
+        next: "次は、うまくいった使い方だけでなく、うまくいかなかった事例も共有すると、校内の学びが深まりそうです。"
+      }
+    ];
+
+    const questions = [
+      { id: "q1", domain: "human", level: "Acquire", text: "AIを使うとき、教師や児童生徒の判断をAIに任せきりにしないよう意識している。" },
+      { id: "q2", domain: "human", level: "Deepen", text: "AIを使った授業で、誰が何を判断し、どのように責任をもつのかを考えている。" },
+      { id: "q3", domain: "human", level: "Create", text: "AI活用が児童生徒、学校、社会に与える影響を考え、よりよい使い方を提案できる。" },
+      { id: "q4", domain: "ethics", level: "Acquire", text: "個人情報、著作権、偏り、不適切な出力など、AI活用に関わる基本的な課題を理解しようとしている。" },
+      { id: "q5", domain: "ethics", level: "Deepen", text: "授業でAIを使う際、安全で責任ある使い方のルールを設定している。" },
+      { id: "q6", domain: "ethics", level: "Create", text: "児童生徒や同僚と一緒に、AI活用の約束や判断基準を作り、見直している。" },
+      { id: "q7", domain: "foundations", level: "Acquire", text: "AIができること、苦手なこと、間違えることがあることを理解しようとしている。" },
+      { id: "q8", domain: "foundations", level: "Deepen", text: "学習目的に合わせてAIツールを選び、使い方を調整している。" },
+      { id: "q9", domain: "foundations", level: "Create", text: "AIを使って、教材、活動、表現、学習環境を新しく構成しようとしている。" },
+      { id: "q10", domain: "pedagogy", level: "Acquire", text: "授業準備、説明、例示、振り返りなどにAIを補助的に使っている。" },
+      { id: "q11", domain: "pedagogy", level: "Deepen", text: "AIの活用を、学習目標、問い、対話、評価と結びつけて設計している。" },
+      { id: "q12", domain: "pedagogy", level: "Create", text: "AIによって、これまで難しかった学び方や表現方法を実現しようとしている。" },
+      { id: "q13", domain: "professional", level: "Acquire", text: "自分の授業改善や情報収集にAIを使い、学び続けようとしている。" },
+      { id: "q14", domain: "professional", level: "Deepen", text: "同僚との研修、教材共有、校内研究などでAIを活用している。" },
+      { id: "q15", domain: "professional", level: "Create", text: "AI活用を通して、教師の役割や学校の学び方そのものを見直そうとしている。" }
+    ];
+
+    const form = document.getElementById("surveyForm");
+    const scoreList = document.getElementById("scoreList");
+    const messageBox = document.getElementById("messageBox");
+    const artMatrix = document.getElementById("artMatrix");
+    const canvas = document.getElementById("radarCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function buildForm() {
+      domains.forEach((domain, index) => {
+        const detail = document.createElement("details");
+        detail.className = "domain";
+        detail.open = index === 0;
+        detail.dataset.domain = domain.id;
+        detail.innerHTML = `
+          <summary>
+            <span class="domain-meta">
+              <span>${domain.label}</span>
+              <span class="domain-en">${domain.en}</span>
+            </span>
+            <span class="score-pill" id="pill-${domain.id}">未回答</span>
+          </summary>
+        `;
+
+        questions.filter(q => q.domain === domain.id).forEach((q, i) => {
+          const num = questions.findIndex(item => item.id === q.id) + 1;
+          const question = document.createElement("div");
+          question.className = "question";
+          question.innerHTML = `
+            <div class="q-head"><span class="q-number">Q${num}</span><span class="level">${q.level}</span></div>
+            <p class="q-text">${q.text}</p>
+            <div class="radios" role="radiogroup" aria-label="Q${num}">
+              ${[1,2,3,4,5].map(v => `
+                <label>
+                  <input type="radio" name="${q.id}" value="${v}" />
+                  <span>${v}</span>
+                </label>
+              `).join("")}
+            </div>
+          `;
+          detail.appendChild(question);
+        });
+        form.appendChild(detail);
+      });
+
+      artMatrix.innerHTML = domains.map(d => `
+        <div><strong>${d.label}</strong>${d.art}</div>
+      `).join("");
+    }
+
+    function getAnswers() {
+      const answers = {};
+      questions.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        answers[q.id] = selected ? Number(selected.value) : null;
+      });
+      return answers;
+    }
+
+    function calculateScores() {
+      const answers = getAnswers();
+      const scores = {};
+      const completion = {};
+      domains.forEach(d => {
+        const qs = questions.filter(q => q.domain === d.id);
+        const values = qs.map(q => answers[q.id]).filter(v => v !== null);
+        scores[d.id] = values.length ? values.reduce((a,b) => a + b, 0) / values.length : 0;
+        completion[d.id] = values.length;
+      });
+      const answeredCount = Object.values(answers).filter(v => v !== null).length;
+      return { answers, scores, completion, answeredCount };
+    }
+
+    function drawRadar(scores) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = Math.min(width, height) * 0.33;
+      const count = domains.length;
+      ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      ctx.font = "20px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // grid
+      for (let level = 1; level <= 5; level++) {
+        const r = radius * level / 5;
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * i / count);
+          const x = centerX + Math.cos(angle) * r;
+          const y = centerY + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = level === 5 ? "#b8d3ea" : "#e6f0f8";
+        ctx.lineWidth = level === 5 ? 3 : 2;
+        ctx.stroke();
+        ctx.fillStyle = "#6c7f93";
+        ctx.font = "18px system-ui, sans-serif";
+        ctx.fillText(String(level), centerX + 8, centerY - r + 2);
+      }
+
+      // axes and labels
+      domains.forEach((d, i) => {
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i / count);
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = "#e6f0f8";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const lx = centerX + Math.cos(angle) * (radius + 82);
+        const ly = centerY + Math.sin(angle) * (radius + 60);
+        drawWrappedText(ctx, d.label, lx, ly, 92, 22);
+      });
+
+      // data polygon
+      ctx.beginPath();
+      domains.forEach((d, i) => {
+        const value = scores[d.id] || 0;
+        const r = radius * value / 5;
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i / count);
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(47, 128, 237, .24)";
+      ctx.strokeStyle = "#2f80ed";
+      ctx.lineWidth = 5;
+      ctx.fill();
+      ctx.stroke();
+
+      // points
+      domains.forEach((d, i) => {
+        const value = scores[d.id] || 0;
+        const r = radius * value / 5;
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i / count);
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#2f80ed";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
+      const chars = [...text];
+      let line = "";
+      let lines = [];
+      context.font = "bold 18px system-ui, sans-serif";
+      chars.forEach(ch => {
+        const test = line + ch;
+        if (context.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      });
+      lines.push(line);
+      const startY = y - (lines.length - 1) * lineHeight / 2;
+      context.fillStyle = "#51494f";
+      lines.forEach((l, idx) => context.fillText(l, x, startY + idx * lineHeight));
+    }
+
+    function updateResults() {
+      const { scores, completion, answeredCount } = calculateScores();
+      domains.forEach(d => {
+        const pill = document.getElementById(`pill-${d.id}`);
+        if (completion[d.id] === 0) pill.textContent = "未回答";
+        else pill.textContent = `${scores[d.id].toFixed(1)} / 5`;
+      });
+      drawRadar(scores);
+      renderBars(scores);
+      renderMessage(scores, answeredCount);
+    }
+
+    function renderBars(scores) {
+      scoreList.innerHTML = domains.map(d => {
+        const value = scores[d.id] || 0;
+        const percent = value / 5 * 100;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">${d.label}</div>
+            <div class="bar" aria-hidden="true"><span style="width:${percent}%"></span></div>
+            <div>${value ? value.toFixed(1) : "--"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMessage(scores, answeredCount) {
+      if (answeredCount < questions.length) {
+        messageBox.innerHTML = `
+          <h3>${answeredCount} / ${questions.length} 問回答済み</h3>
+          <p>すべて回答すると、今の傾向と次の一歩が表示されます。</p>
+        `;
+        return;
+      }
+
+      const entries = domains.map(d => ({ ...d, score: scores[d.id] }));
+      entries.sort((a,b) => b.score - a.score);
+      const top = entries[0];
+      const min = entries[entries.length - 1];
+      const spread = top.score - min.score;
+      const avg = entries.reduce((sum, d) => sum + d.score, 0) / entries.length;
+
+      if (spread <= 0.6) {
+        messageBox.innerHTML = `
+          <h3>今の傾向：バランス型の授業づくり</h3>
+          <p>5領域が比較的近い形で表れています。AI活用を一つの技術としてではなく、人間中心・倫理・道具理解・教育法・専門職としての学びを組み合わせて考えようとしているようです。平均は ${avg.toFixed(1)} / 5 です。</p>
+        `;
+      } else {
+        messageBox.innerHTML = `
+          <h3>今の傾向：${top.label}がよく表れています</h3>
+          <p>${top.message}</p>
+          <p style="margin-top:10px;">${top.next}</p>
+        `;
+      }
+    }
+
+    function resultText() {
+      const { scores, answeredCount } = calculateScores();
+      const lines = [];
+      lines.push("AI時代の教師コンピテンシー・セルフチェック結果");
+      lines.push(`回答数：${answeredCount} / ${questions.length}`);
+      domains.forEach(d => lines.push(`${d.label}：${(scores[d.id] || 0).toFixed(1)} / 5`));
+      lines.push("※この結果は採点ではなく、自己省察のための地図です。名前や学校名は扱っていません。");
+      return lines.join("\n");
+    }
+
+    function downloadCsv() {
+      const { answers, scores, answeredCount } = calculateScores();
+      const now = new Date().toISOString();
+      const header = ["timestamp", "answered_count", ...questions.map(q => q.id), ...domains.map(d => `score_${d.id}`)];
+      const row = [now, answeredCount, ...questions.map(q => answers[q.id] ?? ""), ...domains.map(d => (scores[d.id] || 0).toFixed(2))];
+      const csv = [header, row].map(cols => cols.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ai_teacher_competency_selfcheck.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetForm() {
+      form.reset();
+      updateResults();
+      document.querySelectorAll("details.domain").forEach((d, i) => d.open = i === 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    buildForm();
+    updateResults();
+
+    form.addEventListener("change", updateResults);
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(resultText());
+        alert("結果をコピーしました。");
+      } catch (error) {
+        alert("コピーできませんでした。ブラウザの設定を確認してください。");
+      }
+    });
+    document.getElementById("csvBtn").addEventListener("click", downloadCsv);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("resetBtn").addEventListener("click", resetForm);
+  </script>
+</body>
+</html>
